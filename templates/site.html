@@ -601,7 +601,7 @@ footer .data{opacity:.8}
             <ul class="sub" id="sub-about">
               <li><a href="#about" data-parent="about"><span class="key" style="background:var(--stone)"></span><span class="en">The laboratory</span><span class="tr">Laboratuvar</span></a></li>
               <li><a href="#methods" data-parent="about"><span class="key" style="background:var(--stone)"></span><span class="en">How we work</span><span class="tr">Nasıl çalışıyoruz</span></a></li>
-              <li><a href="#pi" data-parent="about"><span class="key" style="background:var(--stone)"></span><span class="en">Prof. Dr. Barış Özüdoğru</span><span class="tr">Prof. Dr. Barış Özüdoğru</span></a></li>
+              <li><a href="#pi" data-parent="about"><span class="key" style="background:var(--stone)"></span><span class="en">Dr. Barış Özüdoğru</span><span class="tr">Dr. Barış Özüdoğru</span></a></li>
               <li><a href="#habitat-heldreichia" data-parent="about"><span class="key" style="background:var(--paper)"></span><span class="en">Field photographs</span><span class="tr">Arazi fotoğrafları</span></a></li>
             </ul>
           </li>
@@ -736,7 +736,7 @@ footer .data{opacity:.8}
         </ul>
 
       <article class="pi-profile" id="pi" aria-labelledby="pi-h">
-        {% if profile.photo %}<div class="tile has-photo">{{ picture(profile.photo, [360, 720], "(max-width: 600px) 45vw, 240px", profile.name) }}</div>{% else %}<div class="tile"><canvas data-seed="{{ profile.name|replace('Prof. Dr. ', '') }}" aria-hidden="true"></canvas><span class="mono" aria-hidden="true">{{ profile.name|initials }}</span></div>{% endif %}
+        {% if profile.photo %}<div class="tile has-photo">{{ picture(profile.photo, [360, 720], "(max-width: 600px) 45vw, 240px", profile.name) }}</div>{% else %}<div class="tile"><canvas data-seed="{{ profile.name|replace('Prof. Dr. ', '')|replace('Dr. ', '') }}" aria-hidden="true"></canvas><span class="mono" aria-hidden="true">{{ profile.name|initials }}</span></div>{% endif %}
         <div class="pi-body">
           <h3 id="pi-h">{{ profile.name }}</h3>
           <p class="role">{{ profile.role|bi }}</p>
@@ -912,7 +912,7 @@ footer .data{opacity:.8}
   <section class="band band-foothill" id="people" aria-labelledby="people-h">
     <div class="wrap">
       <h2 class="sec-title" id="people-h"><span class="en">The team</span><span class="tr">Ekibimiz</span></h2>
-      <a class="pi-link" href="#pi">{% if profile.photo %}<div class="tile has-photo">{{ picture(profile.photo, [360, 720], "(max-width: 600px) 45vw, 240px", profile.name) }}</div>{% else %}<div class="tile"><canvas data-seed="{{ profile.name|replace('Prof. Dr. ', '') }}" aria-hidden="true"></canvas><span class="mono" aria-hidden="true">{{ profile.name|initials }}</span></div>{% endif %}<div><h3>{{ profile.name }}</h3><p class="role">{{ profile.card_role|bi }}</p><p class="more-link"><span class="en">Profile →</span><span class="tr">Profil →</span></p></div></a>
+      <a class="pi-link" href="#pi">{% if profile.photo %}<div class="tile has-photo">{{ picture(profile.photo, [360, 720], "(max-width: 600px) 45vw, 240px", profile.name) }}</div>{% else %}<div class="tile"><canvas data-seed="{{ profile.name|replace('Prof. Dr. ', '')|replace('Dr. ', '') }}" aria-hidden="true"></canvas><span class="mono" aria-hidden="true">{{ profile.name|initials }}</span></div>{% endif %}<div><h3>{{ profile.name }}</h3><p class="role">{{ profile.card_role|bi }}</p><p class="more-link"><span class="en">Profile →</span><span class="tr">Profil →</span></p></div></a>
       <div class="team" id="team">
 {% for m in people.team %}
         <article class="member">
