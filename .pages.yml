@@ -115,6 +115,7 @@ content:
     format: yaml
     fields:
       - { name: name, label: Ad, type: string }
+      - { name: photo, label: "Fotoğraf (dikey 4:5 en iyisi)", type: image }
       - { name: role, label: Unvan satırı (profil), component: bi }
       - { name: card_role, label: Unvan (Ekip sayfasındaki kart), component: bi }
       - name: bio

@@ -232,9 +232,9 @@ section.band>.wrap{padding-block:clamp(3.5rem,8vw,6.5rem);display:grid;gap:clamp
 .photo-band.seen img,.no-anim .photo-band img{transform:none}
 .feature-wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
 .theses-wrap{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
-.side-photo{margin:0;border-radius:12px;overflow:hidden;aspect-ratio:1/1;max-width:100%;background:var(--b2);position:sticky;top:5rem}
+.side-photo{margin:0;border-radius:12px;overflow:hidden;aspect-ratio:1/1;max-width:100%;background:var(--b2)}
 .side-photo{position:relative}
-@media (min-width:981px){.side-photo{position:sticky}}
+
 .side-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
 @media (hover:hover) and (pointer:fine){.side-photo:hover img{transform:scale(1.03)}}
 @media (max-width:980px){.feature-wrap,.theses-wrap{grid-template-columns:minmax(0,1fr)}.side-photo{position:relative;top:auto;max-width:30rem}}
@@ -747,8 +747,7 @@ footer .data{opacity:.8}
         </ul>
 
       <article class="pi-profile" id="pi" aria-labelledby="pi-h">
-        <div class="tile"><canvas data-seed="Barış Özüdoğru" aria-hidden="true"></canvas><span class="mono" aria-hidden="true">BÖ</span></div>
-        <div class="pi-body">
+<div class="tile has-photo"><img src="img/baris-ozudogru.jpg" srcset="img/sized/baris-ozudogru-a9c38ac6-360.jpg 360w, img/baris-ozudogru.jpg 720w" sizes="(max-width: 600px) 45vw, 240px" width="720" height="900" loading="lazy" decoding="async" alt="Prof. Dr. Barış Özüdoğru"></div>        <div class="pi-body">
           <h3 id="pi-h">Prof. Dr. Barış Özüdoğru</h3>
           <p class="role"><span class="en">Principal Investigator · Department of Biology, Faculty of Science, Hacettepe University</span><span class="tr">Laboratuvar yürütücüsü · Hacettepe Üniversitesi Fen Fakültesi Biyoloji Bölümü</span></p>
           <h4 class="pi-sub"><span class="en">Biography</span><span class="tr">Biyografi</span></h4>
@@ -1118,7 +1117,7 @@ footer .data{opacity:.8}
   <section class="band band-foothill" id="people" aria-labelledby="people-h">
     <div class="wrap">
       <h2 class="sec-title" id="people-h"><span class="en">The team</span><span class="tr">Ekibimiz</span></h2>
-      <a class="pi-link" href="#pi"><div class="tile"><canvas data-seed="Barış Özüdoğru" aria-hidden="true"></canvas><span class="mono" aria-hidden="true">BÖ</span></div><div><h3>Prof. Dr. Barış Özüdoğru</h3><p class="role"><span class="en">Head of the laboratory</span><span class="tr">Laboratuvar yürütücüsü</span></p><p class="more-link"><span class="en">Profile →</span><span class="tr">Profil →</span></p></div></a>
+      <a class="pi-link" href="#pi"><div class="tile has-photo"><img src="img/baris-ozudogru.jpg" srcset="img/sized/baris-ozudogru-a9c38ac6-360.jpg 360w, img/baris-ozudogru.jpg 720w" sizes="(max-width: 600px) 45vw, 240px" width="720" height="900" loading="lazy" decoding="async" alt="Prof. Dr. Barış Özüdoğru"></div><div><h3>Prof. Dr. Barış Özüdoğru</h3><p class="role"><span class="en">Head of the laboratory</span><span class="tr">Laboratuvar yürütücüsü</span></p><p class="more-link"><span class="en">Profile →</span><span class="tr">Profil →</span></p></div></a>
       <div class="team" id="team">
         <article class="member">
           <div class="tile"><canvas data-seed="İlayda Dumlupınar" aria-hidden="true"></canvas><span class="mono" aria-hidden="true">İD</span></div>
