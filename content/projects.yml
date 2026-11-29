@@ -2,6 +2,9 @@ featured:
 - title:
     en: 'AlyDivEvo — Türkiye as a centre of plant diversity and evolution: European–Anatolian biogeographic connections'
     tr: 'AlyDivEvo — Bitki çeşitliliğinin ve evriminin merkezi olarak Türkiye: Avrupa–Anadolu biyocoğrafik bağlantıları'
+  photo: img/odontarrhena-sibirica.jpg
+  photo_label: '*Odontarrhena sibirica* (Willd.) Španiel, Al-Shehbaz, D.A.German & Marhold'
+  photo_alt: 'Odontarrhena sibirica in flower: dense clusters of small yellow flowers on grey-green leafy stems over red stony soil'
   text:
     en: |-
       Using *Alyssum* (Brassicaceae) as a model system, this project investigates the evolutionary processes that have shaped plant diversity in Anatolia and Europe. It examines the roles of polyploidy, hybridisation, geographical isolation and ecological differentiation in plant diversification and speciation.
@@ -49,6 +52,9 @@ featured:
 - title:
     en: How Anatolian high-mountain plants responded to Quaternary climate change
     tr: Anadolu yüksek dağ bitkilerinin Kuvaterner iklim değişimlerine tepkisi
+  photo: img/heldreichia-flower-1000.jpg
+  photo_label: '*Heldreichia*'
+  photo_alt: Heldreichia in flower among rust-coloured boulders
   text:
     en: Alpine crucifers whose ranges follow the Anatolian Diagonal and the Taurus Mountains, *Heldreichia bupleurifolia* (all six infraspecific taxa), *Noccaea oppositifolia* and *Phyllolepidium cyclocarpum* subsp. *cyclocarpum*, are studied with RADseq genomic data and ecological niche modelling. The project tests whether the glacial expansion–contraction model built for Europe and North America fits a landscape as complex as Anatolia, maps genomic hotspots (refugia), and uses *Arabidopsis thaliana* as the reference genome to look for genes behind adaptation to altitude, temperature and precipitation.
     tr: Yayılışı Anadolu Diyagonali ve Toros Dağları ile örtüşen alpin turpgiller, *Heldreichia bupleurifolia* (altı alttürün tamamı), *Noccaea oppositifolia* ve *Phyllolepidium cyclocarpum* subsp. *cyclocarpum*, RADseq genomik verisi ve ekolojik niş modellemesiyle çalışılıyor. Proje, Avrupa ve Kuzey Amerika için kurulan buzul dönemi genişleme–daralma modelinin Anadolu gibi karmaşık bir coğrafyaya uyup uymadığını test ediyor, genomik sıcak noktaları (refugia) belirliyor ve *Arabidopsis thaliana*'yı referans genom olarak kullanarak yükselti, sıcaklık ve yağışa uyumda rol oynayan genleri arıyor.

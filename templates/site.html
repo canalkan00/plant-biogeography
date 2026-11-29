@@ -436,8 +436,10 @@ section.band .sec-title::before,section.band>.wrap>.sub-head::before{content:"";
 .project .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem 0;margin:.6rem 0 0}
 .project .facts div{padding:0 1rem;display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:.2rem;border-left:1px solid color-mix(in srgb,var(--steppe-ink) 35%,transparent)}
 .project .facts div:first-child{border-left:0;padding-left:0}
-.features{display:grid;align-content:start;min-width:0}
-.features .project{grid-row:auto}
+.feature-wrap.no-photo{grid-template-columns:minmax(0,1fr)}
+.feature-wrap+.feature-wrap{margin-top:clamp(1rem,3vw,2rem)}
+.feature-wrap .project{grid-row:auto}
+.side-photo .ptag{max-width:calc(100% - 1.2rem)}
 .project .pinfo{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.4rem 1.2rem;margin:.3rem 0 0;font-size:.92rem;line-height:1.45}
 .project .pinfo div{display:contents}
 .project .pinfo dt{color:var(--steppe-ink);font-weight:600}
@@ -797,9 +799,8 @@ footer .data{opacity:.8}
     <div class="wrap">
       <h3 class="sub-head" id="projects-h"><span class="en">Projects</span><span class="tr">Projeler</span></h3>
       <div class="projects">
-        <div class="feature-wrap">
-        <div class="features">
 {% for F in projects.featured %}
+        <div class="feature-wrap{{ '' if F.photo else ' no-photo' }}">
         <article class="project feature">
           <h4>{{ F.title|bi }}</h4>
 {% for en, tr in F.text|pairs %}
@@ -823,10 +824,11 @@ footer .data{opacity:.8}
           </dl>
 {% endif %}
         </article>
+{% if F.photo %}
+          <figure class="side-photo">{{ picture(F.photo, [600, 1000], "(max-width: 980px) 92vw, 30vw", F.photo_alt or F.photo_label) }}{% if F.photo_label %}<figcaption class="ptag">{{ F.photo_label|md }}</figcaption>{% endif %}</figure>
+{% endif %}
+        </div>
 {% endfor %}
-        </div>
-          <figure class="side-photo">{{ picture(photos.projects_photo.image, [600, 1000], "(max-width: 980px) 92vw, 30vw", photos.projects_photo.alt) }}{% if photos.projects_photo.label %}<figcaption class="ptag">{{ photos.projects_photo.label|md }}</figcaption>{% endif %}</figure>
-        </div>
         <div class="timeline">
           <div class="tl-key">
             <span class="k tub">TÜBİTAK</span><span class="k bap"><span class="en">Hacettepe University BAP</span><span class="tr">Hacettepe Üniversitesi BAP</span></span><span class="k oth"><span class="en">Other</span><span class="tr">Diğer</span></span><span class="k pi-k"><span class="en">Led by Barış Özüdoğru</span><span class="tr">Yürütücü: Barış Özüdoğru</span></span>

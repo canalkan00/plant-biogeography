@@ -196,6 +196,9 @@ content:
             summary: "{title.tr}"
         fields:
           - { name: title, label: Başlık, component: bi }
+          - { name: photo, label: "Yanındaki fotoğraf (isteğe bağlı, kare en iyisi)", type: image }
+          - { name: photo_label, label: "Fotoğraf etiketi (ör. *Odontarrhena sibirica*)", type: string }
+          - { name: photo_alt, label: Fotoğrafın metin açıklaması, type: text }
           - { name: text, label: Açıklama, component: bitext }
           - { name: meta, label: "Alt bilgi satırı (isteğe bağlı)", component: bi }
           - name: details
@@ -410,13 +413,6 @@ content:
           - { name: image, label: Fotoğraf, type: image }
           - { name: alt, label: Fotoğrafın metin açıklaması, type: text }
           - { name: label, label: "Etiket (ör. *Phyllolepidium*)", type: string }
-      - name: projects_photo
-        label: Bitki fotoğrafı (Projeler, öne çıkan projenin yanında)
-        type: object
-        fields:
-          - { name: image, label: Fotoğraf, type: image }
-          - { name: alt, label: Fotoğrafın metin açıklaması, type: text }
-          - { name: label, label: Etiket, type: string }
       - name: theses_photo
         label: Bitki fotoğrafı (Tezler, listenin yanında)
         type: object

@@ -440,8 +440,10 @@ section.band .sec-title::before,section.band>.wrap>.sub-head::before{content:"";
 .project .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem 0;margin:.6rem 0 0}
 .project .facts div{padding:0 1rem;display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:.2rem;border-left:1px solid color-mix(in srgb,var(--steppe-ink) 35%,transparent)}
 .project .facts div:first-child{border-left:0;padding-left:0}
-.features{display:grid;align-content:start;min-width:0}
-.features .project{grid-row:auto}
+.feature-wrap.no-photo{grid-template-columns:minmax(0,1fr)}
+.feature-wrap+.feature-wrap{margin-top:clamp(1rem,3vw,2rem)}
+.feature-wrap .project{grid-row:auto}
+.side-photo .ptag{max-width:calc(100% - 1.2rem)}
 .project .pinfo{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.4rem 1.2rem;margin:.3rem 0 0;font-size:.92rem;line-height:1.45}
 .project .pinfo div{display:contents}
 .project .pinfo dt{color:var(--steppe-ink);font-weight:600}
