@@ -349,6 +349,20 @@ content:
                 label: Yayınlardaki adı
                 type: string
                 description: "Yazar listesinde geçtiği biçim, ör. Dumlupınar İ. Bu ada sahip makaleler ve tezler pencerede kendiliğinden listelenir."
+              - name: other_publications
+                label: Laboratuvar dışı yayınları
+                description: Barış Özüdoğru'nun yazar olmadığı makaleler. Yalnızca bu kişinin penceresinde görünür, laboratuvarın yayın listesine girmez.
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{year} · {title}"
+                fields:
+                  - { name: year, label: Yıl, type: number }
+                  - { name: title, label: Başlık, type: string }
+                  - { name: authors, label: Yazarlar, type: string }
+                  - { name: journal, label: "Dergi, cilt, sayfa", type: string }
+                  - { name: doi, label: DOI, type: string }
               - name: links
                 label: Bağlantılar (ORCID, Google Scholar…)
                 type: object

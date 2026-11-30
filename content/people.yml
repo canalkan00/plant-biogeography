@@ -7,7 +7,7 @@ team:
   note:
     en: MSc 2024 in the lab
     tr: Laboratuvarda yüksek lisans, 2024
-  photo: ''
+  photo: img/ilayda-dumlupinar.jpg
   profile:
     bio:
       en: |-
@@ -21,6 +21,12 @@ team:
     interests: []
     pub_name: Dumlupınar İ.
     links: []
+    other_publications:
+    - year: 2023
+      title: Effects of climate change on the habitat suitability and distribution of endemic freshwater fish species in semi-arid Central Anatolian ecoregion in Türkiye
+      authors: Korkmaz M., Mangıt F., Dumlupınar İ., … Beklioğlu M., Jeppesen E.
+      journal: '*Water* 15(8): 1619'
+      doi: 10.3390/w15081619
 - name: Gizem İşeri
   role: msc
   role_custom:

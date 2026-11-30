@@ -961,7 +961,7 @@ footer .data{opacity:.8}
 {% for m in people.team %}
 {% if m.profile and (m.profile.bio.en or m.profile.bio.tr or m.profile.pub_name) %}
 {% set P = m.profile %}
-{% set mine = publications.articles|by_author(P.pub_name) %}
+{% set mine = ((publications.articles|by_author(P.pub_name)) + (P.other_publications or []))|newest %}
 {% set th = theses.list|theses_of(m.name) %}
       <dialog class="person" id="{{ m.name|slug }}" aria-labelledby="{{ m.name|slug }}-h">
         <div class="person-in">
