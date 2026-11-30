@@ -472,6 +472,35 @@ section.band .sec-title::before,section.band>.wrap>.sub-head::before{content:"";
 .member{display:grid;gap:.65rem;align-content:start}
 .member h3{font-size:1.05rem;font-stretch:100%;line-height:1.2}
 .member .note{font-size:.88rem;color:var(--ink-soft);line-height:1.4}
+.member.has-profile{position:relative}
+.member-open{position:absolute;inset:-.4rem;z-index:1;margin:0;padding:0;border:0;background:none;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.member-open:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.member .more-link{font-family:var(--f-map);font-size:.88rem;font-weight:600;margin-top:.4rem;text-decoration:underline;text-decoration-color:var(--diag);text-underline-offset:4px}
+.member.has-profile:active .tile{transform:scale(.98)}
+dialog.person{border:0;padding:0;margin:auto;border-radius:16px;background:var(--paper);color:var(--ink);width:min(44rem,calc(100vw - 2rem));max-height:min(88vh,56rem);overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)}
+dialog.person::backdrop{background:color-mix(in srgb,#1d1f22 50%,transparent)}
+dialog.person[open]{animation:person-in .26s var(--ease-out)}
+dialog.person[open]::backdrop{animation:person-fade .26s var(--ease-out)}
+@keyframes person-in{from{opacity:0;transform:translateY(10px) scale(.985)}}
+@keyframes person-fade{from{opacity:0}}
+html:has(dialog.person[open]){overflow:hidden}
+.person-in{position:relative;max-height:min(88vh,56rem);overflow:auto;overscroll-behavior:contain;padding:clamp(1.25rem,4vw,2.25rem)}
+.person-x{position:absolute;top:.8rem;right:.8rem;width:2.6rem;height:2.6rem;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;background:var(--paper);color:var(--ink);cursor:pointer;z-index:2}
+.person-x svg{width:1.15rem;height:1.15rem}
+.person-x:hover{background:color-mix(in srgb,var(--ink) 6%,var(--paper))}
+.person-head{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:1.2rem;align-items:center;margin:0 2.8rem 1.1rem 0}
+.person-head .tile{max-width:6.5rem}
+.person-head h2{font-family:var(--f-map);font-size:clamp(1.35rem,3.4vw,1.8rem);font-stretch:112%;line-height:1.1;margin:0}
+.person-head .role{margin-top:.3rem}
+.person-bio{color:var(--ink-soft);margin:.7rem 0 0;max-width:64ch}
+.person-sub{font-family:var(--f-map);font-size:1rem;margin:1.6rem 0 .6rem}
+.pubs.mini li{grid-template-columns:3.5rem minmax(0,1fr);gap:.9rem;padding:.9rem 0}
+.pubs.mini .t{font-size:1rem}
+.pubs.mini .a,.pubs.mini .j{font-size:.88rem}
+.pubs.mini b{font-weight:400;color:inherit}
+.pubs.mini b.me{font-weight:600;color:var(--ink)}
+.person-links{margin-top:1.2rem}
+@media (max-width:600px){dialog.person{width:100vw;max-width:100vw;max-height:92vh;margin:auto 0 0;border-radius:16px 16px 0 0}.person-in{max-height:92vh}.person-head{grid-template-columns:4.5rem minmax(0,1fr);gap:.9rem}.person-head .tile{max-width:4.5rem}}
 .edu{list-style:none;margin:.9rem 0 0;padding:.75rem 0 0;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);display:grid;gap:.3rem;color:var(--ink-soft)}
 .groups{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(1.5rem,5vw,4rem);align-items:start}
 .roster{list-style:none;margin:.75rem 0 0;padding:0;border-top:1px solid var(--ink)}
@@ -1033,6 +1062,21 @@ footer .data{opacity:.8}
     });
   }
   drawTiles();
+
+  /* ---------- profile pop-ups (team members with a profile) ---------- */
+  function openPerson(d){if(!d||!d.showModal||d.open)return;d.showModal();drawTiles();d.querySelector('.person-in').scrollTop=0}
+  document.querySelectorAll('[data-dialog]').forEach(function(b){
+    b.addEventListener('click',function(){var d=document.getElementById(b.dataset.dialog);openPerson(d);if(d&&history.replaceState)history.replaceState(null,'','#'+d.id)});
+  });
+  document.querySelectorAll('dialog.person').forEach(function(d){
+    d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-close]'))d.close()});
+    d.addEventListener('close',function(){
+      if(location.hash==='#'+d.id&&history.replaceState)history.replaceState(null,'',location.pathname+location.search);
+      var b=document.querySelector('[data-dialog="'+d.id+'"]');if(b)b.focus({preventScroll:true});
+    });
+  });
+  function personFromHash(){if(location.hash.length>1){var hd=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(hd&&hd.tagName==='DIALOG')openPerson(hd)}}
+  personFromHash();window.addEventListener('hashchange',personFromHash);
 
   /* ---------- theme changes ---------- */
   function retheme(){readPal();render(performance.now()+1e6);drawTiles()}

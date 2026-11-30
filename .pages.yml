@@ -338,6 +338,24 @@ content:
           - { name: role_custom, label: "Farklı bir görev yazısı (isteğe bağlı, doluysa yukarıdakinin yerine geçer)", component: bi }
           - { name: note, label: Not (isteğe bağlı), component: bi }
           - { name: photo, label: "Fotoğraf (isteğe bağlı; dikey 4:5 en iyisi)", type: image }
+          - name: profile
+            label: Profil penceresi (isteğe bağlı)
+            description: Biyografi ya da yayın adı doluysa kartta "Profil →" çıkar ve tıklanınca pencere açılır. Boş bırakılırsa kart tıklanmaz.
+            type: object
+            fields:
+              - { name: bio, label: Kısa biyografi (paragraflar arasında boş satır), component: bitext }
+              - { name: interests, label: Araştırma ilgi alanları, component: bi, list: true }
+              - name: pub_name
+                label: Yayınlardaki adı
+                type: string
+                description: "Yazar listesinde geçtiği biçim, ör. Dumlupınar İ. Bu ada sahip makaleler ve tezler pencerede kendiliğinden listelenir."
+              - name: links
+                label: Bağlantılar (ORCID, Google Scholar…)
+                type: object
+                list: true
+                fields:
+                  - { name: label, label: Bağlantı yazısı, type: string }
+                  - { name: url, label: Adres (https://…), type: string }
       - name: alumni
         label: Mezunlar
         type: object

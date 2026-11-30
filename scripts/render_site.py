@@ -240,6 +240,26 @@ def member_role(m):
     return bi({"en": en, "tr": tr})
 
 
+# -------------------------------------------------------------- people ------
+TR_ASCII = str.maketrans("çğıöşüÇĞİÖŞÜâîû", "cgiosuCGIOSUaiu")
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", str(s or "").translate(TR_ASCII).lower()).strip("-")
+
+
+def by_author(articles, short_name):
+    """Articles whose author list contains short_name (e.g. "Dumlupınar İ."), newest first."""
+    if not short_name:
+        return []
+    key = re.sub(r"\s+", "", str(short_name)).lower()
+    return newest([a for a in articles or [] if key in re.sub(r"[\s*]+", "", str(a.get("authors") or "")).lower()])
+
+
+def theses_of(theses, name):
+    return newest([t for t in theses or [] if (t.get("author") or "").strip() == (name or "").strip()])
+
+
 # ---------------------------------------------------------------- main ------
 def load(name):
     with open(os.path.join(CONTENT, name + ".yml"), encoding="utf-8") as f:
@@ -250,7 +270,7 @@ def render():
     env = Environment(loader=FileSystemLoader(os.path.join(ROOT, "templates")), autoescape=False,
                       undefined=ChainableUndefined, trim_blocks=True, lstrip_blocks=True, keep_trailing_newline=True)
     env.filters.update(md=inline, bi=bi, pairs=pairs, paras=paras, authors=authors, attr=attr,
-                       initials=initials, newest=newest, doi_url=doi_url, doi_text=doi_text, role=member_role)
+                       initials=initials, newest=newest, slug=slug, by_author=by_author, theses_of=theses_of, doi_url=doi_url, doi_text=doi_text, role=member_role)
     env.globals.update(picture=picture, figure_img=figure_img, timeline=timeline, FUNDERS=FUNDERS)
     ctx = {n: load(n) for n in ("home", "about", "profile", "research", "projects", "publications",
                                 "theses", "people", "contact", "photos")}

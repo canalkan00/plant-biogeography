@@ -468,6 +468,35 @@ section.band .sec-title::before,section.band>.wrap>.sub-head::before{content:"";
 .member{display:grid;gap:.65rem;align-content:start}
 .member h3{font-size:1.05rem;font-stretch:100%;line-height:1.2}
 .member .note{font-size:.88rem;color:var(--ink-soft);line-height:1.4}
+.member.has-profile{position:relative}
+.member-open{position:absolute;inset:-.4rem;z-index:1;margin:0;padding:0;border:0;background:none;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.member-open:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.member .more-link{font-family:var(--f-map);font-size:.88rem;font-weight:600;margin-top:.4rem;text-decoration:underline;text-decoration-color:var(--diag);text-underline-offset:4px}
+.member.has-profile:active .tile{transform:scale(.98)}
+dialog.person{border:0;padding:0;margin:auto;border-radius:16px;background:var(--paper);color:var(--ink);width:min(44rem,calc(100vw - 2rem));max-height:min(88vh,56rem);overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)}
+dialog.person::backdrop{background:color-mix(in srgb,#1d1f22 50%,transparent)}
+dialog.person[open]{animation:person-in .26s var(--ease-out)}
+dialog.person[open]::backdrop{animation:person-fade .26s var(--ease-out)}
+@keyframes person-in{from{opacity:0;transform:translateY(10px) scale(.985)}}
+@keyframes person-fade{from{opacity:0}}
+html:has(dialog.person[open]){overflow:hidden}
+.person-in{position:relative;max-height:min(88vh,56rem);overflow:auto;overscroll-behavior:contain;padding:clamp(1.25rem,4vw,2.25rem)}
+.person-x{position:absolute;top:.8rem;right:.8rem;width:2.6rem;height:2.6rem;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;background:var(--paper);color:var(--ink);cursor:pointer;z-index:2}
+.person-x svg{width:1.15rem;height:1.15rem}
+.person-x:hover{background:color-mix(in srgb,var(--ink) 6%,var(--paper))}
+.person-head{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:1.2rem;align-items:center;margin:0 2.8rem 1.1rem 0}
+.person-head .tile{max-width:6.5rem}
+.person-head h2{font-family:var(--f-map);font-size:clamp(1.35rem,3.4vw,1.8rem);font-stretch:112%;line-height:1.1;margin:0}
+.person-head .role{margin-top:.3rem}
+.person-bio{color:var(--ink-soft);margin:.7rem 0 0;max-width:64ch}
+.person-sub{font-family:var(--f-map);font-size:1rem;margin:1.6rem 0 .6rem}
+.pubs.mini li{grid-template-columns:3.5rem minmax(0,1fr);gap:.9rem;padding:.9rem 0}
+.pubs.mini .t{font-size:1rem}
+.pubs.mini .a,.pubs.mini .j{font-size:.88rem}
+.pubs.mini b{font-weight:400;color:inherit}
+.pubs.mini b.me{font-weight:600;color:var(--ink)}
+.person-links{margin-top:1.2rem}
+@media (max-width:600px){dialog.person{width:100vw;max-width:100vw;max-height:92vh;margin:auto 0 0;border-radius:16px 16px 0 0}.person-in{max-height:92vh}.person-head{grid-template-columns:4.5rem minmax(0,1fr);gap:.9rem}.person-head .tile{max-width:4.5rem}}
 .edu{list-style:none;margin:.9rem 0 0;padding:.75rem 0 0;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);display:grid;gap:.3rem;color:var(--ink-soft)}
 .groups{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(1.5rem,5vw,4rem);align-items:start}
 .roster{list-style:none;margin:.75rem 0 0;padding:0;border-top:1px solid var(--ink)}
@@ -915,16 +944,67 @@ footer .data{opacity:.8}
       <a class="pi-link" href="#pi">{% if profile.photo %}<div class="tile has-photo">{{ picture(profile.photo, [360, 720], "(max-width: 600px) 45vw, 240px", profile.name) }}</div>{% else %}<div class="tile"><canvas data-seed="{{ profile.name|replace('Prof. Dr. ', '')|replace('Dr. ', '') }}" aria-hidden="true"></canvas><span class="mono" aria-hidden="true">{{ profile.name|initials }}</span></div>{% endif %}<div><h3>{{ profile.name }}</h3><p class="role">{{ profile.card_role|bi }}</p><p class="more-link"><span class="en">Profile →</span><span class="tr">Profil →</span></p></div></a>
       <div class="team" id="team">
 {% for m in people.team %}
-        <article class="member">
+{% set has_profile = m.profile and (m.profile.bio.en or m.profile.bio.tr or m.profile.pub_name) %}
+        <article class="member{{ ' has-profile' if has_profile else '' }}">
 {% if m.photo %}
           <div class="tile has-photo">{{ picture(m.photo, [360, 720], "(max-width: 600px) 45vw, 240px", m.name) }}</div>
 {% else %}
           <div class="tile"><canvas data-seed="{{ m.name }}" aria-hidden="true"></canvas><span class="mono" aria-hidden="true">{{ m.name|initials }}</span></div>
 {% endif %}
-          <div><h3>{{ m.name }}</h3><p class="role">{{ m|role }}</p>{% if m.note and (m.note.en or m.note.tr) %}<p class="note">{{ m.note|bi }}</p>{% endif %}</div>
+          <div><h3>{{ m.name }}</h3><p class="role">{{ m|role }}</p>{% if m.note and (m.note.en or m.note.tr) %}<p class="note">{{ m.note|bi }}</p>{% endif %}{% if has_profile %}<p class="more-link" aria-hidden="true"><span class="en">Profile →</span><span class="tr">Profil →</span></p>{% endif %}</div>
+{% if has_profile %}
+          <button type="button" class="member-open" data-dialog="{{ m.name|slug }}" aria-haspopup="dialog"><span class="vh"><span class="en">Open the profile of {{ m.name }}</span><span class="tr">{{ m.name }} profilini aç</span></span></button>
+{% endif %}
         </article>
 {% endfor %}
       </div>
+{% for m in people.team %}
+{% if m.profile and (m.profile.bio.en or m.profile.bio.tr or m.profile.pub_name) %}
+{% set P = m.profile %}
+{% set mine = publications.articles|by_author(P.pub_name) %}
+{% set th = theses.list|theses_of(m.name) %}
+      <dialog class="person" id="{{ m.name|slug }}" aria-labelledby="{{ m.name|slug }}-h">
+        <div class="person-in">
+          <button type="button" class="person-x" data-close><span class="vh"><span class="en">Close</span><span class="tr">Kapat</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          <div class="person-head">
+{% if m.photo %}
+            <div class="tile has-photo">{{ picture(m.photo, [360, 720], "120px", m.name) }}</div>
+{% else %}
+            <div class="tile"><canvas data-seed="{{ m.name }}" aria-hidden="true"></canvas><span class="mono" aria-hidden="true">{{ m.name|initials }}</span></div>
+{% endif %}
+            <div><h2 id="{{ m.name|slug }}-h">{{ m.name }}</h2><p class="role">{{ m|role }}</p></div>
+          </div>
+{% for en, tr in P.bio|pairs %}
+          <p class="person-bio en">{{ en }}</p>
+          <p class="person-bio tr">{{ tr }}</p>
+{% endfor %}
+{% if P.interests %}
+          <h3 class="person-sub"><span class="en">Research interests</span><span class="tr">Araştırma ilgi alanları</span></h3>
+          <ul class="tags">{% for x in P.interests %}<li>{{ x|bi }}</li>{% endfor %}</ul>
+{% endif %}
+{% if th %}
+          <h3 class="person-sub"><span class="en">{{ 'Theses' if th|length > 1 else 'Thesis' }}</span><span class="tr">{{ 'Tezler' if th|length > 1 else 'Tez' }}</span></h3>
+          <ol class="pubs mini">
+{% for t in th %}
+            <li><span class="yr">{{ t.year }}</span><div><p class="t">{{ t.title|bi }}</p><p class="a">{% if t.degree == 'phd' %}<span class="en">PhD thesis</span><span class="tr">Doktora tezi</span>{% else %}<span class="en">MSc thesis</span><span class="tr">Yüksek lisans tezi</span>{% endif %} · {{ t.university|bi }}</p><p class="j">{% if t.cosupervisor and (t.cosupervisor.en or t.cosupervisor.tr) %}<span class="en">Supervisors: Prof. Dr. Barış Özüdoğru, {{ (t.cosupervisor.en or t.cosupervisor.tr)|md }}</span><span class="tr">Danışmanlar: Prof. Dr. Barış Özüdoğru, {{ (t.cosupervisor.tr or t.cosupervisor.en)|md }}</span>{% else %}<span class="en">Supervisor: Prof. Dr. Barış Özüdoğru</span><span class="tr">Danışman: Prof. Dr. Barış Özüdoğru</span>{% endif %} · <span class="en">Thesis no. {{ t.number }}</span><span class="tr">Tez No: {{ t.number }}</span></p></div></li>
+{% endfor %}
+          </ol>
+{% endif %}
+{% if mine %}
+          <h3 class="person-sub"><span class="en">Publications</span><span class="tr">Yayınlar</span></h3>
+          <ol class="pubs mini">
+{% for p in mine %}
+            <li><span class="yr">{{ p.year }}</span><div><p class="t">{{ p.title|md }}</p><p class="a">{{ p.authors|authors|replace(P.pub_name, '<b class="me">' ~ P.pub_name ~ '</b>') }}</p><p class="j">{{ p.journal|md }}{% if p.doi %} · <a href="{{ p.doi|doi_url }}" target="_blank" rel="noopener">doi:{{ p.doi|doi_text }}</a>{% endif %}</p></div></li>
+{% endfor %}
+          </ol>
+{% endif %}
+{% if P.links %}
+          <div class="profiles person-links">{% for l in P.links %}<a class="tlink" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label|md }} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>{% endfor %}</div>
+{% endif %}
+        </div>
+      </dialog>
+{% endif %}
+{% endfor %}
       <div class="groups">
         <div id="alumni">
           <h3 class="sub-title"><span class="en">Alumni</span><span class="tr">Mezunlar</span></h3>
@@ -1301,6 +1381,21 @@ footer .data{opacity:.8}
     });
   }
   drawTiles();
+
+  /* ---------- profile pop-ups (team members with a profile) ---------- */
+  function openPerson(d){if(!d||!d.showModal||d.open)return;d.showModal();drawTiles();d.querySelector('.person-in').scrollTop=0}
+  document.querySelectorAll('[data-dialog]').forEach(function(b){
+    b.addEventListener('click',function(){var d=document.getElementById(b.dataset.dialog);openPerson(d);if(d&&history.replaceState)history.replaceState(null,'','#'+d.id)});
+  });
+  document.querySelectorAll('dialog.person').forEach(function(d){
+    d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-close]'))d.close()});
+    d.addEventListener('close',function(){
+      if(location.hash==='#'+d.id&&history.replaceState)history.replaceState(null,'',location.pathname+location.search);
+      var b=document.querySelector('[data-dialog="'+d.id+'"]');if(b)b.focus({preventScroll:true});
+    });
+  });
+  function personFromHash(){if(location.hash.length>1){var hd=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(hd&&hd.tagName==='DIALOG')openPerson(hd)}}
+  personFromHash();window.addEventListener('hashchange',personFromHash);
 
   /* ---------- theme changes ---------- */
   function retheme(){readPal();render(performance.now()+1e6);drawTiles()}

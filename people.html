@@ -472,6 +472,35 @@ section.band .sec-title::before,section.band>.wrap>.sub-head::before{content:"";
 .member{display:grid;gap:.65rem;align-content:start}
 .member h3{font-size:1.05rem;font-stretch:100%;line-height:1.2}
 .member .note{font-size:.88rem;color:var(--ink-soft);line-height:1.4}
+.member.has-profile{position:relative}
+.member-open{position:absolute;inset:-.4rem;z-index:1;margin:0;padding:0;border:0;background:none;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.member-open:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.member .more-link{font-family:var(--f-map);font-size:.88rem;font-weight:600;margin-top:.4rem;text-decoration:underline;text-decoration-color:var(--diag);text-underline-offset:4px}
+.member.has-profile:active .tile{transform:scale(.98)}
+dialog.person{border:0;padding:0;margin:auto;border-radius:16px;background:var(--paper);color:var(--ink);width:min(44rem,calc(100vw - 2rem));max-height:min(88vh,56rem);overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)}
+dialog.person::backdrop{background:color-mix(in srgb,#1d1f22 50%,transparent)}
+dialog.person[open]{animation:person-in .26s var(--ease-out)}
+dialog.person[open]::backdrop{animation:person-fade .26s var(--ease-out)}
+@keyframes person-in{from{opacity:0;transform:translateY(10px) scale(.985)}}
+@keyframes person-fade{from{opacity:0}}
+html:has(dialog.person[open]){overflow:hidden}
+.person-in{position:relative;max-height:min(88vh,56rem);overflow:auto;overscroll-behavior:contain;padding:clamp(1.25rem,4vw,2.25rem)}
+.person-x{position:absolute;top:.8rem;right:.8rem;width:2.6rem;height:2.6rem;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;background:var(--paper);color:var(--ink);cursor:pointer;z-index:2}
+.person-x svg{width:1.15rem;height:1.15rem}
+.person-x:hover{background:color-mix(in srgb,var(--ink) 6%,var(--paper))}
+.person-head{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:1.2rem;align-items:center;margin:0 2.8rem 1.1rem 0}
+.person-head .tile{max-width:6.5rem}
+.person-head h2{font-family:var(--f-map);font-size:clamp(1.35rem,3.4vw,1.8rem);font-stretch:112%;line-height:1.1;margin:0}
+.person-head .role{margin-top:.3rem}
+.person-bio{color:var(--ink-soft);margin:.7rem 0 0;max-width:64ch}
+.person-sub{font-family:var(--f-map);font-size:1rem;margin:1.6rem 0 .6rem}
+.pubs.mini li{grid-template-columns:3.5rem minmax(0,1fr);gap:.9rem;padding:.9rem 0}
+.pubs.mini .t{font-size:1rem}
+.pubs.mini .a,.pubs.mini .j{font-size:.88rem}
+.pubs.mini b{font-weight:400;color:inherit}
+.pubs.mini b.me{font-weight:600;color:var(--ink)}
+.person-links{margin-top:1.2rem}
+@media (max-width:600px){dialog.person{width:100vw;max-width:100vw;max-height:92vh;margin:auto 0 0;border-radius:16px 16px 0 0}.person-in{max-height:92vh}.person-head{grid-template-columns:4.5rem minmax(0,1fr);gap:.9rem}.person-head .tile{max-width:4.5rem}}
 .edu{list-style:none;margin:.9rem 0 0;padding:.75rem 0 0;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);display:grid;gap:.3rem;color:var(--ink-soft)}
 .groups{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(1.5rem,5vw,4rem);align-items:start}
 .roster{list-style:none;margin:.75rem 0 0;padding:0;border-top:1px solid var(--ink)}
@@ -663,9 +692,10 @@ footer .data{opacity:.8}
       <h1 class="sec-title" id="people-h"><span class="en">The team</span><span class="tr">Ekibimiz</span></h1>
       <a class="pi-link" href="about.html#pi"><div class="tile has-photo"><img src="img/baris-ozudogru.jpg" srcset="img/sized/baris-ozudogru-a9c38ac6-360.jpg 360w, img/baris-ozudogru.jpg 720w" sizes="(max-width: 600px) 45vw, 240px" width="720" height="900" loading="lazy" decoding="async" alt="Dr. Barış Özüdoğru"></div><div><h3>Dr. Barış Özüdoğru</h3><p class="role"><span class="en">Head of the laboratory</span><span class="tr">Laboratuvar yürütücüsü</span></p><p class="more-link"><span class="en">Profile →</span><span class="tr">Profil →</span></p></div></a>
       <div class="team" id="team">
-        <article class="member">
+        <article class="member has-profile">
           <div class="tile"><canvas data-seed="İlayda Dumlupınar" aria-hidden="true"></canvas><span class="mono" aria-hidden="true">İD</span></div>
-          <div><h3>İlayda Dumlupınar</h3><p class="role"><span class="en">PhD student</span><span class="tr">Doktora öğrencisi</span></p><p class="note"><span class="en">MSc 2024 in the lab</span><span class="tr">Laboratuvarda yüksek lisans, 2024</span></p></div>
+          <div><h3>İlayda Dumlupınar</h3><p class="role"><span class="en">PhD student</span><span class="tr">Doktora öğrencisi</span></p><p class="note"><span class="en">MSc 2024 in the lab</span><span class="tr">Laboratuvarda yüksek lisans, 2024</span></p><p class="more-link" aria-hidden="true"><span class="en">Profile →</span><span class="tr">Profil →</span></p></div>
+          <button type="button" class="member-open" data-dialog="ilayda-dumlupinar" aria-haspopup="dialog"><span class="vh"><span class="en">Open the profile of İlayda Dumlupınar</span><span class="tr">İlayda Dumlupınar profilini aç</span></span></button>
         </article>
         <article class="member">
           <div class="tile"><canvas data-seed="Gizem İşeri" aria-hidden="true"></canvas><span class="mono" aria-hidden="true">Gİ</span></div>
@@ -684,6 +714,28 @@ footer .data{opacity:.8}
           <div><h3>Zeynep Al</h3><p class="role"><span class="en">MSc student</span><span class="tr">Yüksek lisans öğrencisi</span></p></div>
         </article>
       </div>
+      <dialog class="person" id="ilayda-dumlupinar" aria-labelledby="ilayda-dumlupinar-h">
+        <div class="person-in">
+          <button type="button" class="person-x" data-close><span class="vh"><span class="en">Close</span><span class="tr">Kapat</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          <div class="person-head">
+            <div class="tile"><canvas data-seed="İlayda Dumlupınar" aria-hidden="true"></canvas><span class="mono" aria-hidden="true">İD</span></div>
+            <div><h2 id="ilayda-dumlupinar-h">İlayda Dumlupınar</h2><p class="role"><span class="en">PhD student</span><span class="tr">Doktora öğrencisi</span></p></div>
+          </div>
+          <p class="person-bio en">İlayda Dumlupınar is a PhD student in the Plant Biogeography Laboratory and completed an MSc in the laboratory in 2024 with a thesis on the bioregions and geographical species-richness patterns of Brassicaceae in Türkiye, co-supervised by Prof. Dr. Hakan Gür.</p>
+          <p class="person-bio tr">İlayda Dumlupınar, Bitki Biyocoğrafyası Laboratuvarı'nda doktora öğrencisidir. Yüksek lisansını 2024'te laboratuvarda, Prof. Dr. Hakan Gür'ün eş danışmanlığında, Türkiye'deki Brassicaceae familyasının biyobölgeleri ve coğrafi tür zenginliği örüntüleri üzerine hazırladığı tezle tamamladı.</p>
+          <p class="person-bio en">İlayda's research uses herbarium occurrence records, environmental data and spatial analyses to study how plant diversity is distributed across Türkiye and along the Anatolian Diagonal.</p>
+          <p class="person-bio tr">Çalışmalarında herbaryum kayıtları, çevresel veriler ve mekânsal analizlerle bitki çeşitliliğinin Türkiye'de ve Anadolu Diyagonali boyunca nasıl dağıldığını inceliyor.</p>
+          <h3 class="person-sub"><span class="en">Thesis</span><span class="tr">Tez</span></h3>
+          <ol class="pubs mini">
+            <li><span class="yr">2024</span><div><p class="t"><span class="en">Bioregions and geographical species richness patterns for Brassicaceae family of Türkiye</span><span class="tr">Türkiye Brassicaceae familyası için biyobölgeler ve coğrafi tür zenginlik örüntüsü</span></p><p class="a"><span class="en">MSc thesis</span><span class="tr">Yüksek lisans tezi</span> · <span class="en">Hacettepe University</span><span class="tr">Hacettepe Üniversitesi</span></p><p class="j"><span class="en">Supervisors: Prof. Dr. Barış Özüdoğru, Prof. Dr. Hakan Gür</span><span class="tr">Danışmanlar: Prof. Dr. Barış Özüdoğru, Prof. Dr. Hakan Gür</span> · <span class="en">Thesis no. 896472</span><span class="tr">Tez No: 896472</span></p></div></li>
+          </ol>
+          <h3 class="person-sub"><span class="en">Publications</span><span class="tr">Yayınlar</span></h3>
+          <ol class="pubs mini">
+            <li><span class="yr">2026</span><div><p class="t">A Plant-Diversity Dark Spot at the Intersection of Three Biodiversity Hotspots: Environmental Drivers of Brassicaceae Richness in Türkiye</p><p class="a"><b class="me">Dumlupınar İ.</b>, <b>Özüdoğru B.</b>, Gür H.</p><p class="j"><i>Ecology and Evolution</i> 16(3) · <a href="https://doi.org/10.1002/ece3.73246" target="_blank" rel="noopener">doi:10.1002/ece3.73246</a></p></div></li>
+            <li><span class="yr">2023</span><div><p class="t">Distributional ecology of <i>Noccaea vesicaria</i> in relation to the Anatolian Diagonal</p><p class="a"><b class="me">Dumlupınar İ.</b>, Gür H., <b>Özüdoğru B.</b></p><p class="j"><i>Turkish Journal of Botany</i> 47(4): 267-277 · <a href="https://doi.org/10.55730/1300-008x.2765" target="_blank" rel="noopener">doi:10.55730/1300-008x.2765</a></p></div></li>
+          </ol>
+        </div>
+      </dialog>
       <div class="groups">
         <div id="alumni">
           <h3 class="sub-title"><span class="en">Alumni</span><span class="tr">Mezunlar</span></h3>
@@ -1043,6 +1095,21 @@ footer .data{opacity:.8}
     });
   }
   drawTiles();
+
+  /* ---------- profile pop-ups (team members with a profile) ---------- */
+  function openPerson(d){if(!d||!d.showModal||d.open)return;d.showModal();drawTiles();d.querySelector('.person-in').scrollTop=0}
+  document.querySelectorAll('[data-dialog]').forEach(function(b){
+    b.addEventListener('click',function(){var d=document.getElementById(b.dataset.dialog);openPerson(d);if(d&&history.replaceState)history.replaceState(null,'','#'+d.id)});
+  });
+  document.querySelectorAll('dialog.person').forEach(function(d){
+    d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-close]'))d.close()});
+    d.addEventListener('close',function(){
+      if(location.hash==='#'+d.id&&history.replaceState)history.replaceState(null,'',location.pathname+location.search);
+      var b=document.querySelector('[data-dialog="'+d.id+'"]');if(b)b.focus({preventScroll:true});
+    });
+  });
+  function personFromHash(){if(location.hash.length>1){var hd=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(hd&&hd.tagName==='DIALOG')openPerson(hd)}}
+  personFromHash();window.addEventListener('hashchange',personFromHash);
 
   /* ---------- theme changes ---------- */
   function retheme(){readPal();render(performance.now()+1e6);drawTiles()}
