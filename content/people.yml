@@ -1,124 +1,116 @@
 team:
-- name: İlayda Dumlupınar
-  role: phd
-  role_custom:
-    en: ''
-    tr: ''
-  note:
-    en: MSc 2024 in the lab
-    tr: Laboratuvarda yüksek lisans, 2024
-  photo: img/ilayda-dumlupinar.jpg
-  profile:
-    bio:
-      en: |-
-        İlayda Dumlupınar is a PhD student in the Plant Biogeography Laboratory and completed an MSc in the laboratory in 2024 with a thesis on the bioregions and geographical species-richness patterns of Brassicaceae in Türkiye, co-supervised by Prof. Dr. Hakan Gür.
+  - name: İlayda Dumlupınar
+    role: phd
+    note:
+      en: "MSc 2024 "
+      tr: Yüksek lisans, 2024
+    photo: img/ilayda-dumlupinar.jpg
+    profile:
+      bio:
+        en: >-
+          İlayda Dumlupınar is a PhD candidate in the Plant Biogeography
+          Laboratory and completed an MSc in 2024 with a thesis on the
+          bioregions and geographical species-richness patterns of Brassicaceae
+          in Türkiye, co-supervised by Prof. Dr. Hakan Gür.
 
-        İlayda's research uses herbarium occurrence records, environmental data and spatial analyses to study how plant diversity is distributed across Türkiye and along the Anatolian Diagonal.
-      tr: |-
-        İlayda Dumlupınar, Bitki Biyocoğrafyası Laboratuvarı'nda doktora öğrencisidir. Yüksek lisansını 2024'te laboratuvarda, Prof. Dr. Hakan Gür'ün eş danışmanlığında, Türkiye'deki Brassicaceae familyasının biyobölgeleri ve coğrafi tür zenginliği örüntüleri üzerine hazırladığı tezle tamamladı.
 
-        Çalışmalarında herbaryum kayıtları, çevresel veriler ve mekânsal analizlerle bitki çeşitliliğinin Türkiye'de ve Anadolu Diyagonali boyunca nasıl dağıldığını inceliyor.
-    interests: []
-    pub_name: Dumlupınar İ.
-    links: []
-    other_publications:
-    - year: 2023
-      title: Effects of climate change on the habitat suitability and distribution of endemic freshwater fish species in semi-arid Central Anatolian ecoregion in Türkiye
-      authors: Korkmaz M., Mangıt F., Dumlupınar İ., … Beklioğlu M., Jeppesen E.
-      journal: '*Water* 15(8): 1619'
-      doi: 10.3390/w15081619
-- name: Gizem İşeri
-  role: msc
-  role_custom:
-    en: ''
-    tr: ''
-  note:
-    en: ''
-    tr: ''
-  photo: ''
-- name: Can Göksu Alkan
-  role: msc
-  role_custom:
-    en: ''
-    tr: ''
-  note:
-    en: ''
-    tr: ''
-  photo: ''
-- name: Eylül Aydoğanoğlu
-  role: msc
-  role_custom:
-    en: ''
-    tr: ''
-  note:
-    en: ''
-    tr: ''
-  photo: img/eylul-aydoganoglu.jpg
-- name: Zeynep Al
-  role: msc
-  role_custom:
-    en: ''
-    tr: ''
-  note:
-    en: ''
-    tr: ''
-  photo: ''
+          İlayda's research uses herbarium occurrence records, environmental
+          data and spatial analyses to study how plant diversity is distributed
+          across Türkiye and along the Anatolian Diagonal.
+        tr: >-
+          İlayda Dumlupınar, Bitki Biyocoğrafyası Laboratuvarı'nda doktora
+          öğrencisidir. Yüksek lisansını 2024'te laboratuvarda, Prof. Dr. Hakan
+          Gür'ün eş danışmanlığında, Türkiye'deki Brassicaceae familyasının
+          biyobölgeleri ve coğrafi tür zenginliği örüntüleri üzerine hazırladığı
+          tezle tamamladı.
+
+
+          Çalışmalarında herbaryum kayıtları, çevresel veriler ve mekânsal
+          analizlerle bitki çeşitliliğinin Türkiye'de ve Anadolu Diyagonali
+          boyunca nasıl dağıldığını inceliyor.
+      pub_name: Dumlupınar İ.
+      other_publications:
+        - year: 2023
+          title: >-
+            Effects of climate change on the habitat suitability and
+            distribution of endemic freshwater fish species in semi-arid Central
+            Anatolian ecoregion in Türkiye
+          authors: Korkmaz M., Mangıt F., Dumlupınar İ., … Beklioğlu M., Jeppesen E.
+          journal: "*Water* 15(8): 1619"
+          doi: 10.3390/w15081619
+  - name: Gizem İşeri
+    role: msc
+  - name: Can Göksu Alkan
+    role: msc
+  - name: Eylül Aydoğanoğlu
+    role: msc
+    photo: img/eylul-aydoganoglu.jpg
+  - name: Zeynep Al
+    role: msc
 alumni:
-- name: Emrullah Yılmaz
-  degree:
-    en: MSc 2024
-    tr: Yüksek lisans 2024
-  topic:
-    en: Population genomics of alpine *Phyllolepidium cyclocarpum*
-    tr: Alpin *Phyllolepidium cyclocarpum*'un popülasyon genomiği
-- name: Fevzi Renan Kocayiğit
-  degree:
-    en: MSc 2024
-    tr: Yüksek lisans 2024
-  topic:
-    en: Conservation biology of rare endemic *Noccaea rubescens*
-    tr: Nadir endemik *Noccaea rubescens*'in koruma biyolojisi
-- name: Ilgın Deniz Can
-  degree:
-    en: PhD 2026 · MSc 2020
-    tr: Doktora 2026 · Yüksek lisans 2020
-  topic:
-    en: 'PhD: taxonomy, biogeography and phylogenomics of *Heldreichia*; MSc: species delimitation in the *Noccaea aucheri* complex'
-    tr: 'Doktora: *Heldreichia* cinsinde taksonomi, biyocoğrafya ve filogenomik; yüksek lisans: *Noccaea aucheri* kompleksinde tür sınırlandırması'
+  - name: Emrullah Yılmaz
+    degree:
+      en: MSc 2024
+      tr: Yüksek lisans 2024
+    topic:
+      en: Population genomics of alpine *Phyllolepidium cyclocarpum*
+      tr: Alpin *Phyllolepidium cyclocarpum*'un popülasyon genomiği
+  - name: Fevzi Renan Kocayiğit
+    degree:
+      en: MSc 2024
+      tr: Yüksek lisans 2024
+    topic:
+      en: Conservation biology of rare endemic *Noccaea rubescens*
+      tr: Nadir endemik *Noccaea rubescens*'in koruma biyolojisi
+  - name: Ilgın Deniz Can
+    degree:
+      en: PhD 2026 · MSc 2020
+      tr: Doktora 2026 · Yüksek lisans 2020
+    topic:
+      en: >-
+        PhD: taxonomy, biogeography and phylogenomics of *Heldreichia*; MSc:
+        species delimitation in the *Noccaea aucheri* complex
+      tr: >-
+        Doktora: *Heldreichia* cinsinde taksonomi, biyocoğrafya ve filogenomik;
+        yüksek lisans: *Noccaea aucheri* kompleksinde tür sınırlandırması
 collaborations:
-- name: Dr. Ihsan A. Al-Shehbaz
-  place: Missouri Botanical Garden, St. Louis, USA
-- name: Dr. Dmitry A. German
-  place: Altai State University, Barnaul, Russia
-- name: Dr. Hakan Gür
-  place: Kırşehir Ahi Evran University, Kırşehir, Türkiye
-- name: Dr. Kasper P. Hendriks
-  place: Naturalis Biodiversity Center, Leiden, the Netherlands
-- name: Dr. Martin A. Lysák
-  place: Masaryk University, Brno, Czechia
-- name: Dr. Karol Marhold
-  place: Slovak Academy of Sciences, Bratislava, Slovakia
-- name: Dr. Hamid Moazzeni
-  place: Ferdowsi University of Mashhad, Mashhad, Iran
-- name: Dr. Klaus Mummenhoff
-  place: Osnabrück University, Osnabrück, Germany
-- name: Dr. Kurtuluş Özgişi
-  place: Eskişehir Osmangazi University, Eskişehir, Türkiye
-- name: Dr. İsmail Kudret Sağlam
-  place: Koç University, İstanbul, Türkiye
-- name: Dr. Stanislav Španiel
-  place: Slovak Academy of Sciences, Bratislava, Slovakia
-- name: Dr. Çağatay Tavşanoğlu
-  place: Hacettepe University, Ankara, Türkiye
-- name: Dr. Hasan Yıldırım
-  place: Ege University, İzmir, Türkiye
+  - name: Dr. Ihsan A. Al-Shehbaz
+    place: Missouri Botanical Garden, St. Louis, USA
+  - name: Dr. Dmitry A. German
+    place: Altai State University, Barnaul, Russia
+  - name: Dr. Hakan Gür
+    place: Kırşehir Ahi Evran University, Kırşehir, Türkiye
+  - name: Dr. Kasper P. Hendriks
+    place: Naturalis Biodiversity Center, Leiden, the Netherlands
+  - name: Dr. Martin A. Lysák
+    place: Masaryk University, Brno, Czechia
+  - name: Dr. Karol Marhold
+    place: Slovak Academy of Sciences, Bratislava, Slovakia
+  - name: Dr. Hamid Moazzeni
+    place: Ferdowsi University of Mashhad, Mashhad, Iran
+  - name: Dr. Klaus Mummenhoff
+    place: Osnabrück University, Osnabrück, Germany
+  - name: Dr. Kurtuluş Özgişi
+    place: Eskişehir Osmangazi University, Eskişehir, Türkiye
+  - name: Dr. İsmail Kudret Sağlam
+    place: Koç University, İstanbul, Türkiye
+  - name: Dr. Stanislav Španiel
+    place: Slovak Academy of Sciences, Bratislava, Slovakia
+  - name: Dr. Çağatay Tavşanoğlu
+    place: Hacettepe University, Ankara, Türkiye
+  - name: Dr. Hasan Yıldırım
+    place: Ege University, İzmir, Türkiye
 past_collaborations:
-- name: Dr. Emre Çilden
-  place: Hacettepe University, Ankara
-- name: Dr. İsmail Eker
-  place: Abant İzzet Baysal University, Bolu
-- name: Dr. Utku Perktaş
-  place: Hacettepe University, Ankara
+  - name: Dr. Emre Çilden
+    place: Hacettepe University, Ankara
+  - name: Dr. İsmail Eker
+    place: Abant İzzet Baysal University, Bolu
+  - name: Dr. Utku Perktaş
+    place: Hacettepe University, Ankara
 join:
-  en: Thinking about an MSc or PhD in plant systematics or biogeography? Write to us with a short note about your interests.
-  tr: Bitki sistematiği veya biyocoğrafya alanında yüksek lisans ya da doktora mı düşünüyorsunuz? İlgi alanlarınızı anlatan kısa bir notla bize yazın.
+  en: >-
+    Thinking about an MSc or PhD in plant systematics or biogeography? Write to
+    us with a short note about your interests.
+  tr: >-
+    Bitki sistematiği veya biyocoğrafya alanında yüksek lisans ya da doktora mı
+    düşünüyorsunuz? İlgi alanlarınızı anlatan kısa bir notla bize yazın.
