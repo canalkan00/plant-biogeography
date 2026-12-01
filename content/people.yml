@@ -1,6 +1,9 @@
 team:
   - name: İlayda Dumlupınar
     role: phd
+    role_custom:
+      en: PhD candidate
+      tr: Doktora öğrencisi
     note:
       en: "MSc 2024 "
       tr: Yüksek lisans, 2024
@@ -40,13 +43,16 @@ team:
           doi: 10.3390/w15081619
   - name: Gizem İşeri
     role: msc
+    photo: img/gizem-iseri.jpg
   - name: Can Göksu Alkan
     role: msc
+    photo: img/can-goksu-alkan.jpg
   - name: Eylül Aydoğanoğlu
     role: msc
     photo: img/eylul-aydoganoglu.jpg
   - name: Zeynep Al
     role: msc
+    photo: img/zeynep-al.jpg
 alumni:
   - name: Emrullah Yılmaz
     degree:
