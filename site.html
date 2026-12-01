@@ -406,6 +406,10 @@ section.band .sec-title::before,section.band>.wrap>.sub-head::before{content:"";
 .pi-body .src{font-size:.78rem;color:var(--ink-soft)}
 /* PI link in People */
 .pi-link{display:grid;grid-template-columns:minmax(0,7rem) minmax(0,1fr);gap:1.25rem;align-items:center;text-decoration:none;color:inherit;max-width:32rem;transition:transform .14s var(--ease-out)}
+.pi-row{margin-bottom:0}
+@supports (grid-template-columns:subgrid){.pi-row .pi-link{grid-column:1/-1;grid-template-columns:subgrid;max-width:none;column-gap:inherit}.pi-row .pi-link>div:last-child{grid-column:2/-1}}
+.pi-row .pi-link h3{font-size:clamp(1.25rem,2.4vw,1.6rem)}
+.pi-row .pi-link .role{font-size:1rem}
 .pi-link:active{transform:scale(.98)}
 .pi-link h3{font-size:1.2rem;margin:0 0 .15rem}
 .pi-link .more-link{font-family:var(--f-map);font-size:.9rem;font-weight:600;margin-top:.35rem;text-decoration:underline;text-decoration-color:var(--diag);text-underline-offset:4px}
@@ -1149,7 +1153,9 @@ footer .data{opacity:.8}
   <section class="band band-foothill" id="people" aria-labelledby="people-h">
     <div class="wrap">
       <h2 class="sec-title" id="people-h"><span class="en">The team</span><span class="tr">Ekibimiz</span></h2>
-      <a class="pi-link" href="#pi"><div class="tile has-photo"><img src="img/baris-ozudogru.jpg" srcset="img/sized/baris-ozudogru-a9c38ac6-360.jpg 360w, img/baris-ozudogru.jpg 720w" sizes="(max-width: 600px) 45vw, 240px" width="720" height="900" loading="lazy" decoding="async" alt="Dr. Barış Özüdoğru"></div><div><h3>Dr. Barış Özüdoğru</h3><p class="role"><span class="en">Head of the laboratory</span><span class="tr">Laboratuvar yürütücüsü</span></p><p class="more-link"><span class="en">Profile →</span><span class="tr">Profil →</span></p></div></a>
+      <div class="team pi-row">
+        <a class="pi-link" href="#pi"><div class="tile has-photo"><img src="img/baris-ozudogru.jpg" srcset="img/sized/baris-ozudogru-a9c38ac6-360.jpg 360w, img/baris-ozudogru.jpg 720w" sizes="(max-width: 600px) 45vw, 240px" width="720" height="900" loading="lazy" decoding="async" alt="Dr. Barış Özüdoğru"></div><div><h3>Dr. Barış Özüdoğru</h3><p class="role"><span class="en">Head of the laboratory</span><span class="tr">Laboratuvar yürütücüsü</span></p><p class="more-link"><span class="en">Profile →</span><span class="tr">Profil →</span></p></div></a>
+      </div>
       <div class="team" id="team">
         <article class="member has-profile">
           <div class="tile has-photo"><img src="img/sized/ilayda-dumlupinar-4a490c3c-720.jpg" srcset="img/sized/ilayda-dumlupinar-4a490c3c-360.jpg 360w, img/sized/ilayda-dumlupinar-4a490c3c-720.jpg 720w" sizes="(max-width: 600px) 45vw, 240px" width="720" height="900" loading="lazy" decoding="async" alt="İlayda Dumlupınar"></div>

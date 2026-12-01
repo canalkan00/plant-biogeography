@@ -412,6 +412,10 @@ section.band .sec-title::before,section.band>.wrap>.sub-head::before{content:"";
 .pi-body .src{font-size:.78rem;color:var(--ink-soft)}
 /* PI link in People */
 .pi-link{display:grid;grid-template-columns:minmax(0,7rem) minmax(0,1fr);gap:1.25rem;align-items:center;text-decoration:none;color:inherit;max-width:32rem;transition:transform .14s var(--ease-out)}
+.pi-row{margin-bottom:0}
+@supports (grid-template-columns:subgrid){.pi-row .pi-link{grid-column:1/-1;grid-template-columns:subgrid;max-width:none;column-gap:inherit}.pi-row .pi-link>div:last-child{grid-column:2/-1}}
+.pi-row .pi-link h3{font-size:clamp(1.25rem,2.4vw,1.6rem)}
+.pi-row .pi-link .role{font-size:1rem}
 .pi-link:active{transform:scale(.98)}
 .pi-link h3{font-size:1.2rem;margin:0 0 .15rem}
 .pi-link .more-link{font-family:var(--f-map);font-size:.9rem;font-weight:600;margin-top:.35rem;text-decoration:underline;text-decoration-color:var(--diag);text-underline-offset:4px}
